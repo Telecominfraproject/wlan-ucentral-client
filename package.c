@@ -100,21 +100,13 @@ const char *cpm_install(const char *pkgName, const char *pkgURL)
 {
 	int ret = apk_download(pkgName, pkgURL);
 	ULOG_DBG("Function apk_download returned with status %d", ret);
-	if (ret) {
-		if (ret == (8 << 8))
-			return "Failed to download.";
-
-		return "Unknown error.";
-	}
+	if (ret)
+		return "Failed to download.";
 
 	ret = apk_install(pkgName);
 	ULOG_DBG("Function apk_install returned with status %d", ret);
-	if (ret) {
-		if (ret == (255 << 8))
-			return "Failed to install package.";
-
-		return "Unknown error.";
-	}
+	if (ret)
+		return "Failed to install package.";
 
 	apk_delete(pkgName);
 	return "Success";
